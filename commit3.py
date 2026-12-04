@@ -47,12 +47,30 @@ def choose_stats(player_label, seasons, career):
             return rows
 
 
-# Get both players, then let the user pick a season or career for each
-player1_seasons, player1_career = get_player_stats("Player 1")
-player2_seasons, player2_career = get_player_stats("Player 2")
+def get_value(table, column):
+    values = list(table[column])
+    return values[0]
 
-player1_stats = choose_stats("Player 1", player1_seasons, player1_career)
-player2_stats = choose_stats("Player 2", player2_seasons, player2_career)
+def show_stats(name, row):
+    pts = get_value(row, 'PTS')
+    ast = get_value(row, 'AST')
+    reb = get_value(row, 'REB')
+    fg = round(get_value(row, 'FG_PCT') * 100, 1)
+    tov = get_value(row, 'TOV')
+    print(name, "- PTS:", pts, " AST:", ast, " REB:", reb, " FG%:", fg, " TOV:", tov)
+
+# Get both players, then let the user pick a season or career for each
+player1_name, player1_seasons, player1_career = get_player_stats("Player 1")
+player2_name, player2_seasons, player2_career = get_player_stats("Player 2")
+
+player1_stats = choose_stats(player1_name, player1_seasons, player1_career)
+player2_stats = choose_stats(player2_name, player2_seasons, player2_career)
+
+print()
+print("Stats being compared:")
+show_stats(player1_name, player1_stats)
+show_stats(player2_name, player2_stats)
+print()
 
 
 # Grade Scale
