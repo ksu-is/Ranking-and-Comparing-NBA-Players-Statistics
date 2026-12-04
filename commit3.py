@@ -27,7 +27,7 @@ def get_player_stats(player_name):
     print(stats[['SEASON_ID', 'TEAM_ABBREVIATION', 'GP', 'PTS', 'REB', 'AST', 'TOV', 'FG_PCT']])
 
     career_avg = career.get_data_frames()[1]     # career averages
-    return stats, career_avg
+    return found['full_name'], stats, career_avg
 
 def choose_stats(player_label, seasons, career):
     while True:
