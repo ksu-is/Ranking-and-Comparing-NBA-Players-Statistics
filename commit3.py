@@ -140,3 +140,38 @@ else:
         print("Player 2 has the higher points per game")
     else:
         print("They're tied in points per game too!")
+
+categories = ['PTS', 'AST', 'REB', 'FG_PCT', 'TOV']
+player1_wins = 0
+player2_wins = 0
+
+print()
+print("Category winners:")
+for stat in categories:
+    value1 = get_value(player1_stats, stat)
+    value2 = get_value(player2_stats, stat)
+
+    if stat == 'TOV':                  # fewer turnovers is better
+        if value1 < value2:
+            winner = player1_name
+            player1_wins += 1
+        elif value2 < value1:
+            winner = player2_name
+            player2_wins += 1
+        else:
+            winner = "Tie"
+    else:                              # higher is better
+        if value1 > value2:
+            winner = player1_name
+            player1_wins += 1
+        elif value2 > value1:
+            winner = player2_name
+            player2_wins += 1
+        else:
+            winner = "Tie"
+
+    print(stat, ":", value1, "vs", value2, "->", winner)
+
+print(player1_name, "won", player1_wins, "categories")
+print(player2_name, "won", player2_wins, "categories")
+print()
