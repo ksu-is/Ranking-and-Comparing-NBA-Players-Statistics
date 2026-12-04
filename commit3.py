@@ -1,4 +1,4 @@
-#NBA code (Sprint 2) ## You may notice there are multiple copies, one not fully done and one finished, this one is the finished copy
+
 from nba_api.stats.static import players
 from nba_api.stats.endpoints import playercareerstats
 
@@ -47,8 +47,12 @@ def choose_stats(player_label, seasons, career):
             return rows
 
 
-player1_career = get_player_stats("Player 1")
-player2_career = get_player_stats("Player 2")
+# Get both players, then let the user pick a season or career for each
+player1_seasons, player1_career = get_player_stats("Player 1")
+player2_seasons, player2_career = get_player_stats("Player 2")
+
+player1_stats = choose_stats("Player 1", player1_seasons, player1_career)
+player2_stats = choose_stats("Player 2", player2_seasons, player2_career)
 
 
 # Grade Scale
@@ -67,7 +71,7 @@ if Grading_scale == "custom":
     Rebounds = float(rebounds_c)
     field_goal_percentage_c = input("Enter the weight for Field Goal Percentage (e.g., 7): ")
     FieldGoalPercentage = float(field_goal_percentage_c)
-    turnovers_c = input("Enter the weight for Turnovers (e.g., 1): ")
+    turnovers_c = input("Enter how many points to subtract per turnover (e.g., 1): ")
     Turnovers = float(turnovers_c)
 elif Grading_scale == "default":
     Points = 0.2
@@ -75,10 +79,6 @@ elif Grading_scale == "default":
     Rebounds = 0.35
     FieldGoalPercentage = 7
     Turnovers = 1
-    if total_points_player1 >= 11:
-        print("This player is a superstar!")
-    elif total_points_player2 >= 11:
-        print("This player is a superstar!")
 
 
 # Initialize grade points
@@ -86,40 +86,39 @@ total_points_player1 = 0
 total_points_player2 = 0
 
 # Player 1 grade points
-total_points_player1 += player1_career['PTS'].iloc[0] * Points
-total_points_player1 += player1_career['AST'].iloc[0] * Assists
-total_points_player1 += player1_career['REB'].iloc[0] * Rebounds
-total_points_player1 += player1_career['FG_PCT'].iloc[0] * FieldGoalPercentage
-total_points_player1 -= player1_career['TOV'].iloc[0] * Turnovers
+total_points_player1 += player1_stats['PTS'].iloc[0] * Points
+total_points_player1 += player1_stats['AST'].iloc[0] * Assists
+total_points_player1 += player1_stats['REB'].iloc[0] * Rebounds
+total_points_player1 += player1_stats['FG_PCT'].iloc[0] * FieldGoalPercentage
+total_points_player1 -= player1_stats['TOV'].iloc[0] * Turnovers
 
 # Player 2 grade points
-total_points_player2 += player2_career['PTS'].iloc[0] * Points
-total_points_player2 += player2_career['AST'].iloc[0] * Assists
-total_points_player2 += player2_career['REB'].iloc[0] * Rebounds
-total_points_player2 += player2_career['FG_PCT'].iloc[0] * FieldGoalPercentage
-total_points_player2 -= player2_career['TOV'].iloc[0] * Turnovers
-
+total_points_player2 += player2_stats['PTS'].iloc[0] * Points
+total_points_player2 += player2_stats['AST'].iloc[0] * Assists
+total_points_player2 += player2_stats['REB'].iloc[0] * Rebounds
+total_points_player2 += player2_stats['FG_PCT'].iloc[0] * FieldGoalPercentage
+total_points_player2 -= player2_stats['TOV'].iloc[0] * Turnovers
 
 
 print("Player 1 grade points:", round(total_points_player1, 2))
 print("Player 2 grade points:", round(total_points_player2, 2))
 
+# Superstar check (only on the default scale, since 11 points means "superstar" on that scale)
+if Grading_scale == "default":
+    if total_points_player1 >= 11:
+        print("Player 1 is a superstar!")
+    if total_points_player2 >= 11:
+        print("Player 2 is a superstar!")
+
 if total_points_player1 > total_points_player2:
     print("Player 1 has the higher grade")
 elif total_points_player2 > total_points_player1:
     print("Player 2 has the higher grade")
-elif total_points_player1 == total_points_player2:
+else:
     print("It's a tie!", "We will judge based upon the players points per game")
-    if player1_career['PTS'].iloc[0] > player2_career['PTS'].iloc[0]:
+    if player1_stats['PTS'].iloc[0] > player2_stats['PTS'].iloc[0]:
         print("Player 1 has the higher points per game")
-    elif player2_career['PTS'].iloc[0] > player1_career['PTS'].iloc[0]:
+    elif player2_stats['PTS'].iloc[0] > player1_stats['PTS'].iloc[0]:
         print("Player 2 has the higher points per game")
-
-
-    
-
-
-
- 
-
-
+    else:
+        print("They're tied in points per game too!")
